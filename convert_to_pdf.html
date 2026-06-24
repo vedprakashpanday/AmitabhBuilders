@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amitabh Builders - Project Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #0A1D37;
+            border-bottom: 3px solid #ff6600;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #0A1D37;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ff6600;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #ff6600;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        h4 {
+            color: #0A1D37;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        
+        table th {
+            background-color: #ff6600;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        table tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #ff6600;
+        }
+        
+        pre code {
+            background-color: transparent;
+            color: #333;
+            padding: 0;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .toc {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6600;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+        }
+        
+        .toc a {
+            color: #ff6600;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .button-container {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            background-color: #ff6600;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #0A1D37;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .button-container {
+                display: none;
+            }
+        }
+        
+        .flow-diagram {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        strong {
+            color: #0A1D37;
+        }
+        
+        em {
+            color: #ff6600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="button-container">
+            <button onclick="downloadPDF()">📥 Download as PDF</button>
+            <button onclick="window.print()">🖨️ Print</button>
+        </div>
+        
+        <div id="content">
+            <h1>🏢 Amitabh Builders & Developers – Project Documentation</h1>
+            
+            <div class="toc">
+                <h3>📋 Table of Contents</h3>
+                <ul>
+                    <li><a href="#project-overview">1. Project Overview</a></li>
+                    <li><a href="#system-architecture">2. System Architecture</a></li>
+                    <li><a href="#core-modules">3. Core Modules Description</a></li>
+                    <li><a href="#data-flow">4. Data Flow Diagrams (DFDs)</a></li>
+                    <li><a href="#database-schema">5. Database Schema Overview</a></li>
+                    <li><a href="#security">6. Security & Authentication</a></li>
+                </ul>
+            </div>
+            
+            <h2 id="project-overview">Project Overview</h2>
+            
+            <h3>Purpose</h3>
+            <p><strong>Amitabh Builders & Developers</strong> is a comprehensive Real Estate / Builders Website Management System designed to streamline property sales, customer interactions, and administrative operations. The platform empowers multiple user roles:</p>
+            <ul>
+                <li><strong>Customers</strong> to browse properties, submit booking inquiries, and access personal dashboards</li>
+                <li><strong>Associates/Sales Representatives</strong> to manage customer leads, track KYC submissions, and facilitate bookings</li>
+                <li><strong>Super Administrators</strong> to oversee the entire platform, manage properties, verify KYC documents, and generate reports</li>
+            </ul>
+            
+            <h3>Scope</h3>
+            <p>This system provides a complete end-to-end solution for:</p>
+            <ul>
+                <li>Project showcasing (running and upcoming projects)</li>
+                <li>Interactive plot mapping with zoom and interactive features</li>
+                <li>Customer registration and authentication</li>
+                <li>KYC (Know Your Customer) verification for compliance</li>
+                <li>Booking management and quote generation</li>
+                <li>Administrative dashboards for management oversight</li>
+                <li>Gallery and multimedia content management</li>
+            </ul>
+            
+            <h3>Target Audience</h3>
+            <ul>
+                <li><strong>Property Buyers/Customers:</strong> Browse properties and submit inquiries</li>
+                <li><strong>Sales Associates:</strong> Manage customer leads and booking process</li>
+                <li><strong>Super Administrators:</strong> Oversee platform operations and KYC verification</li>
+                <li><strong>Company Management:</strong> Access analytics and reporting features</li>
+            </ul>
+            
+            <div class="page-break"></div>
+            
+            <h2 id="system-architecture">System Architecture</h2>
+            
+            <h3>Technology Stack</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Technology</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Backend</strong></td>
+                        <td>PHP 7+</td>
+                        <td>Server-side logic, session management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Frontend</strong></td>
+                        <td>HTML5, CSS3, Bootstrap 5</td>
+                        <td>Responsive UI framework</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Client-Side Scripting</strong></td>
+                        <td>JavaScript, jQuery</td>
+                        <td>Dynamic interactions, form validation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Database</strong></td>
+                        <td>MySQL/MariaDB</td>
+                        <td>Data persistence using PDO</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Web Server</strong></td>
+                        <td>Apache (implied)</td>
+                        <td>HTTP request handling</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email Service</strong></td>
+                        <td>PHPMailer (SMTP)</td>
+                        <td>OTP and notification delivery</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Database Connectivity</h3>
+            <pre><code>Application Layer (PHP)
+         ↓
+PDO (PHP Data Objects) - Prepared Statements
+         ↓
+MySQL/MariaDB Database
+         ↓
+Tables: tbl_hire, customer_details, tbl_regist, tbl_kyc, bookings_request, etc.</code></pre>
+            
+            <h3>Directory Structure</h3>
+            <pre><code>AmitabhBuilders/
+├── Root-Level Pages (.php files)
+│   ├── index.php                 # Homepage
+│   ├── login.php                 # Associate Portal Login
+│   ├── Customer_Login.php         # Customer Login
+│   ├── superadminlogin.php       # Super Admin Login (OTP-based)
+│   ├── kyc_submit.php            # KYC Document Submission
+│   ├── submit_booking.php         # Booking Request Handler
+│   ├── plotmap.php               # Interactive Plot Mapping
+│   ├── getquote.php              # Quote Generation Engine
+│   ├── running_projects.php       # Active Projects Listing
+│   ├── upcoming_projects.php      # Future Projects Listing
+│   └── [Other Pages: gallery.php, video.php, header.php, footer.php]
+│
+├── UI/                           # User Interface Directories
+│   ├── CustomerP/                # Customer Portal
+│   │   ├── index.php
+│   │   └── connectdb.php
+│   ├── Associate/                # Associate Portal
+│   │   ├── Default.php
+│   │   └── connectdb.php
+│   └── superadmin/               # Super Admin Dashboard
+│       ├── dashboard.php
+│       └── [Admin Pages]
+│
+├── css/                          # Stylesheets (Bootstrap 5 customization)
+├── js/                           # JavaScript Files
+│   ├── jquery-3.6.0.min.js
+│   ├── bootstrap.bundle.min.js
+│   ├── main.js
+│   └── adminfunction.js
+├── images/, icon/, fonts/        # Static Assets
+├── uploads/                      # User-Uploaded Files (KYC Documents)
+├── vendor/                       # Composer Dependencies (PHPMailer)
+├── connectdb.php                 # Database Connection (Root)
+└── composer.json                 # PHP Dependencies</code></pre>
+            
+            <h3>Key Database Tables</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Table Name</th>
+                        <th>Purpose</th>
+                        <th>Key Fields</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>tbl_hire</code></td>
+                        <td>Associate & Admin accounts</td>
+                        <td>sponsor_id, sponsor_pass, super_admin_pass, status, otp, otp_created_at</td>
+                    </tr>
+                    <tr>
+                        <td><code>customer_details</code></td>
+                        <td>Customer accounts</td>
+                        <td>customer_id, password, name, email</td>
+                    </tr>
+                    <tr>
+                        <td><code>tbl_regist</code></td>
+                        <td>Customer registration</td>
+                        <td>mem_sid, aadhar_number, (linked to sponsor_id)</td>
+                    </tr>
+                    <tr>
+                        <td><code>tbl_kyc</code></td>
+                        <td>KYC verification</td>
+                        <td>sponsor_id, address_proof_file</td>
+                    </tr>
+                    <tr>
+                        <td><code>bookings_request</code></td>
+                        <td>Booking inquiries</td>
+                        <td>full_name, mobile_no, email, address, message</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="page-break"></div>
+            
+            <h2 id="core-modules">Core Modules Description</h2>
+            
+            <h3>1. Customer Login Module</h3>
+            <p><code>Customer_Login.php</code></p>
+            <p><strong>Purpose:</strong> Authenticate customers and provide access to their personal dashboard</p>
+            
+            <h4>Features:</h4>
+            <ul>
+                <li>Session-based authentication</li>
+                <li>Redirect to customer portal upon successful login</li>
+                <li>Error handling for invalid credentials</li>
+                <li>Clean, modern UI with Bootstrap 5 styling</li>
+            </ul>
+            
+            <h4>Flow:</h4>
+            <pre><code>Customer enters ID & Password 
+  → Validated against customer_details table 
+  → Session created 
+  → Redirects to UI/CustomerP/index.php</code></pre>
+            
+            <h3>2. Associate Login Module</h3>
+            <p><code>login.php</code></p>
+            <p><strong>Purpose:</strong> Authenticate sales representatives and associates with KYC compliance check</p>
+            
+            <h4>Features:</h4>
+            <ul>
+                <li>Credential verification against <code>tbl_hire</code> table</li>
+                <li><strong>KYC Mandatory Check:</strong> Verifies Aadhaar number in <code>tbl_regist</code></li>
+                <li>If KYC missing → Triggers KYC modal for immediate submission</li>
+                <li>"Remember Me" functionality with cookie storage</li>
+                <li>Professional UI with orange brand colors</li>
+            </ul>
+            
+            <h4>Flow:</h4>
+            <pre><code>Associate enters ID & Password 
+  → Credentials verified 
+  → Check Aadhaar in tbl_regist
+    ├─ If present → Login successful → Redirect to UI/Associate/Default.php
+    └─ If missing → Show KYC Modal → kyc_submit.php</code></pre>
+            
+            <h3>3. Super Admin Login Module</h3>
+            <p><code>superadminlogin.php</code></p>
+            <p><strong>Purpose:</strong> Secure admin access with Two-Factor Authentication (OTP)</p>
+            
+            <h4>Features:</h4>
+            <ul>
+                <li><strong>Step 1:</strong> Username & Password verification (check <code>super_admin_pass</code>)</li>
+                <li><strong>Step 2:</strong> OTP generation (6-digit random number)</li>
+                <li><strong>Step 3:</strong> OTP email delivery via PHPMailer (SMTP)</li>
+                <li><strong>Step 4:</strong> OTP verification with 5-minute expiration</li>
+                <li>OTP resend functionality</li>
+                <li>Automatic OTP clearance on expiration</li>
+                <li>Status check: Only active admins can login</li>
+            </ul>
+            
+            <h4>Flow:</h4>
+            <pre><code>Admin enters ID & Password 
+  → Verified against tbl_hire (status = 'active')
+  → OTP generated and stored with timestamp
+  → OTP sent to email via PHPMailer
+  → Admin receives OTP form
+  → Enters OTP → Verified
+    ├─ If valid & within 5 min → Session created → Redirect to dashboard
+    └─ If expired/invalid → Error message → Prompt resend</code></pre>
+            
+            <h3>4. KYC (Know Your Customer) Submission</h3>
+            <p><code>kyc_submit.php</code></p>
+            <p><strong>Purpose:</strong> Collect and verify Aadhaar and address proof documents for compliance</p>
+            
+            <h4>Features:</h4>
+            <ul>
+                <li>Multiple file upload support (PDF, JPEG, PNG)</li>
+                <li>Aadhaar number validation (12-digit format)</li>
+                <li>Server-side file type validation</li>
+                <li>Timestamp-based file naming for security</li>
+                <li>Document storage in <code>uploads/UI/admin/member_document/</code></li>
+                <li>Database update in <code>tbl_kyc</code> table</li>
+            </ul>
+            
+            <h4>Data Flow:</h4>
+            <pre><code>Associate fills KYC form:
+  - Sponsor ID (hidden, pre-filled)
+  - Aadhaar Number (12 digits)
+  - Address Proof Files (multiple)
+
+Files processed:
+  → Validated (size, type, error check)
+  → Renamed (timestamp_originalname.ext)
+  → Moved to uploads directory
+  → Comma-separated paths stored in DB
+
+Database updates:
+  → INSERT into tbl_kyc (sponsor_id, address_proof_file)
+  → UPDATE tbl_regist SET aadhar_number = ? WHERE mem_sid = ?
+  → Session cleared, redirect to login</code></pre>
+            
+            <h3>5. Plot Mapping Module</h3>
+            <p><code>plotmap.php</code></p>
+            <p><strong>Purpose:</strong> Interactive visualization of available plots with selection capability</p>
+            
+            <h4>Features:</h4>
+            <ul>
+                <li>Interactive plot map (98KB file — comprehensive functionality)</li>
+                <li>Zoom and navigation features</li>
+                <li>Plot information display (size, price, availability)</li>
+                <li>Integration with quote generation</li>
+                <li>Linked to booking process</li>
+                <li>Project/phase selection</li>
+            </ul>
+            
+            <h3>6. Quote Generation Module</h3>
+            <p><code>getquote.php</code></p>
+            <p><strong>Purpose:</strong> Generate customized property quotes based on selected plots and customer preferences</p>
+            
+            <h4>Features:</h4>
+            <ul>
+                <li>Large processing engine (97KB file)</li>
+                <li>Dynamic quote calculation based on selected plot details, customer specifications, pricing rules, and applicable discounts</li>
+                <li>Quote storage and retrieval</li>
+                <li>Email distribution capability</li>
+            </ul>
+            
+            <h3>7. Booking Management Module</h3>
+            <p><code>submit_booking.php</code></p>
+            <p><strong>Purpose:</strong> Process booking inquiries and customer contact information</p>
+            
+            <h4>Features:</h4>
+            <ul>
+                <li>Form validation (name, email, mobile, address)</li>
+                <li>JSON response format for AJAX processing</li>
+                <li>Database insertion into <code>bookings_request</code> table</li>
+                <li>Error logging to <code>php-error.log</code></li>
+                <li>Sanitized input handling</li>
+                <li>Email and phone validation</li>
+            </ul>
+            
+            <h4>Validation Rules:</h4>
+            <pre><code>- Full Name: Required, not empty
+- Mobile: 10-15 digits, pattern: /^[0-9+\-\s()]{10,15}$/
+- Email: Valid email format (FILTER_VALIDATE_EMAIL)
+- Address: Required, not empty</code></pre>
+            
+            <div class="page-break"></div>
+            
+            <h2 id="data-flow">Data Flow Diagrams (DFDs)</h2>
+            
+            <h3>Level 0 DFD (Context Diagram)</h3>
+            <div class="mermaid">
+                graph TB
+                    Customer["👥 Customer"]
+                    Associate["👔 Associate/Sales Rep"]
+                    Admin["🔐 Super Admin"]
+                    System["🏢 Amitabh Builders<br/>System"]
+                    Database[(Database)]
+                    EmailService["📧 Email Service<br/>SMTP"]
+
+                    Customer <-->|Browse Projects<br/>Submit Booking<br/>View Dashboard| System
+                    Associate <-->|Manage Leads<br/>Submit KYC<br/>Track Bookings| System
+                    Admin <-->|Verify KYC<br/>Manage Users<br/>View Reports| System
+                    System <-->|Read/Write<br/>Data| Database
+                    System <-->|Send OTP<br/>Notifications| EmailService
+            </div>
+            
+            <h3>Level 1 DFD (Major Processes)</h3>
+            <div class="mermaid">
+                graph TB
+                    User["User<br/>Customer/Associate/Admin"]
+                    
+                    subgraph "Amitabh Builders System"
+                        Auth["1.0<br/>User Authentication"]
+                        ProjectMgmt["2.0<br/>Project Viewing<br/>& Plot Mapping"]
+                        KYCProcess["3.0<br/>KYC Verification<br/>& Document Handling"]
+                        BookingProcess["4.0<br/>Quote & Booking<br/>Processing"]
+                        AdminDash["5.0<br/>Admin Dashboard<br/>& Reporting"]
+                    end
+                    
+                    Database[(Database)]
+                    EmailService["Email Service"]
+                    
+                    User -->|Credentials| Auth
+                    Auth -->|Session Token| ProjectMgmt
+                    Auth -->|Verified| KYCProcess
+                    Auth -->|Admin Access| AdminDash
+                    
+                    ProjectMgmt -->|Plot Data| Database
+                    KYCProcess -->|Document Files| Database
+                    BookingProcess -->|Booking Data| Database
+                    AdminDash -->|Reports| Database
+                    
+                    KYCProcess -->|OTP/Notifications| EmailService
+                    BookingProcess -->|Confirmation| EmailService
+            </div>
+            
+            <h3>Level 2 DFD (Associate Login & KYC Flow)</h3>
+            <div class="mermaid">
+                graph TD
+                    Start["Associate Visits<br/>login.php"]
+                    
+                    Start --> EnterCred["📝 Enter ID &<br/>Password"]
+                    
+                    EnterCred --> ValidateCred["1.1 Validate<br/>Credentials"]
+                    
+                    ValidateCred --> CredsValid{Credentials<br/>Valid?}
+                    CredsValid -->|No| ErrorMsg["❌ Show Error<br/>Invalid ID/Password"]
+                    ErrorMsg --> End1["End - Return to Login"]
+                    
+                    CredsValid -->|Yes| CheckKYC["1.2 Check KYC Status<br/>Query tbl_regist<br/>for aadhar_number"]
+                    
+                    CheckKYC --> KYCExists{Aadhaar<br/>in DB?}
+                    
+                    KYCExists -->|Yes| LoginSuccess["✅ Login Successful<br/>Set Session Variables"]
+                    LoginSuccess --> SetSession["1.3 Store in Session:<br/>sponsor_id<br/>sponsor_name<br/>status"]
+                    SetSession --> Redirect1["Redirect to<br/>UI/Associate/Default.php"]
+                    
+                    KYCExists -->|No| KYCModal["1.4 Show KYC Modal"]
+                    KYCModal --> KYCForm["📋 KYC Form:<br/>- Sponsor ID<br/>- Aadhaar (12 digits)<br/>- Address Proof Files"]
+                    
+                    KYCForm --> FileUpload["1.5 File Upload<br/>Processing"]
+                    FileUpload --> ValidateFiles["1.6 Validate Files:<br/>- Type: PDF/JPEG/PNG<br/>- Size Check<br/>- Error Check"]
+                    
+                    ValidateFiles --> FilesValid{Files<br/>Valid?}
+                    FilesValid -->|No| FileError["❌ Upload Failed<br/>Show Error Message"]
+                    FileError --> KYCForm
+                    
+                    FilesValid -->|Yes| ProcessFiles["1.7 Process Files:<br/>- Rename: timestamp_name<br/>- Move to uploads/"]
+                    ProcessFiles --> SaveDB["1.8 Save to Database"]
+                    SaveDB --> UpdateKYC["INSERT tbl_kyc:<br/>(sponsor_id,<br/>address_proof_file)"]
+                    SaveDB --> UpdateRegist["UPDATE tbl_regist:<br/>SET aadhar_number = ?<br/>WHERE mem_sid = ?"]
+                    
+                    UpdateKYC --> ClearSession["1.9 Clear KYC Session<br/>unset KYC_required"]
+                    UpdateRegist --> ClearSession
+                    ClearSession --> Success["✅ KYC Submitted<br/>Successfully"]
+                    Success --> Redirect2["Redirect to login.php<br/>for Re-authentication"]
+                    
+                    Redirect1 --> End2["End - Associate Dashboard"]
+                    Redirect2 --> End3["End - Login Page"]
+            </div>
+            
+            <h3>Level 2 DFD (Customer Plot Selection to Booking Flow)</h3>
+            <div class="mermaid">
+                graph TD
+                    Start["Customer Visits<br/>Website"]
+                    
+                    Start --> Login["1.0 Login<br/>Customer_Login.php"]
+                    Login --> Dashboard["2.0 Access Dashboard<br/>UI/CustomerP/index.php"]
+                    
+                    Dashboard --> BrowseProjects["3.0 Browse Projects<br/>running_projects.php<br/>upcoming_projects.php"]
+                    
+                    BrowseProjects --> ViewProjects["Show Projects:<br/>- Location<br/>- Status<br/>- Launch Date"]
+                    
+                    ViewProjects --> SelectProject["Select Specific<br/>Project"]
+                    SelectProject --> ViewPlots["4.0 View Plot Map<br/>plotmap.php"]
+                    
+                    ViewPlots --> PlotDisplay["Interactive Map:<br/>- Zoom/Pan<br/>- Plot Details<br/>- Availability<br/>- Size & Price"]
+                    
+                    PlotDisplay --> SelectPlot["Customer Selects<br/>Plot"]
+                    SelectPlot --> PlotSelected["Plot Data:<br/>- Plot ID<br/>- Size<br/>- Base Price<br/>- Phase"]
+                    
+                    PlotSelected --> GetQuote["5.0 Generate Quote<br/>getquote.php"]
+                    
+                    GetQuote --> QuoteCalc["Calculate Quote:<br/>- Base Price<br/>- Taxes<br/>- Discounts<br/>- Total Cost"]
+                    
+                    QuoteCalc --> DisplayQuote["Display Quote<br/>to Customer"]
+                    
+                    DisplayQuote --> Decision{Proceed<br/>to Booking?}
+                    
+                    Decision -->|No| SaveDraft["Save as Draft<br/>End Session"]
+                    Decision -->|Yes| BookingForm["6.0 Booking Form<br/>submit_booking.php"]
+                    
+                    BookingForm --> FillForm["Form Fields:<br/>- Full Name<br/>- Mobile<br/>- Email<br/>- Address<br/>- Message/Notes"]
+                    
+                    FillForm --> Validate["7.0 Validate Input:<br/>- Email format<br/>- Phone format<br/>- Required fields"]
+                    
+                    Validate --> ValidOk{Validation<br/>OK?}
+                    
+                    ValidOk -->|No| ValidationErr["❌ Show Errors<br/>Highlight Fields"]
+                    ValidationErr --> FillForm
+                    
+                    ValidOk -->|Yes| InsertDB["8.0 Insert into DB<br/>INSERT bookings_request:<br/>(full_name, mobile_no,<br/>email, address, message)"]
+                    
+                    InsertDB --> SendConfirm["9.0 Send Confirmation<br/>Email to Customer"]
+                    SendConfirm --> Success["✅ Booking Submitted<br/>Confirmation Sent"]
+                    
+                    Success --> Notify["10.0 Notify Associate<br/>Associate receives<br/>lead notification"]
+                    Notify --> End["End - Follow-up<br/>by Associate"]
+                    
+                    SaveDraft --> End2["End - Session Saved"]
+            </div>
+            
+            <h3>Level 2 DFD (Super Admin OTP Login Flow)</h3>
+            <div class="mermaid">
+                graph TD
+                    Start["Admin Visits<br/>superadminlogin.php"]
+                    
+                    Start --> LoginForm["📝 Super Admin<br/>Login Form"]
+                    LoginForm --> EnterCreds["Enter ID &<br/>Password"]
+                    
+                    EnterCreds --> ValidateCreds["1.0 Validate Credentials<br/>Query tbl_hire:<br/>WHERE sponsor_id = ?<br/>AND super_admin_pass = ?<br/>AND status = 'active'"]
+                    
+                    ValidateCreds --> CredsOk{Credentials<br/>Valid & Active?}
+                    
+                    CredsOk -->|No| CredsError["❌ Error:<br/>Invalid credentials<br/>or inactive account"]
+                    CredsError --> End1["End - Return to Login"]
+                    
+                    CredsOk -->|Yes| GenOTP["2.0 Generate OTP<br/>otp = rand(100000,999999)"]
+                    
+                    GenOTP --> StoreOTP["3.0 Store OTP<br/>UPDATE tbl_hire SET:<br/>otp = ?,<br/>otp_created_at = NOW()"]
+                    
+                    StoreOTP --> StoreSession["4.0 Store Temp Session<br/>temp_sponsor_id<br/>temp_sponsor_name<br/>role = superadmin"]
+                    
+                    StoreSession --> SendEmail["5.0 Send OTP Email<br/>Via PHPMailer SMTP"]
+                    SendEmail --> EmailCheck{Email<br/>Sent?}
+                    
+                    EmailCheck -->|No| EmailError["❌ Failed to send OTP<br/>Show error message"]
+                    EmailError --> End2["End - Error"]
+                    
+                    EmailCheck -->|Yes| OTPForm["6.0 Display OTP Form<br/>Countdown Timer<br/>5 minutes"]
+                    
+                    OTPForm --> EnterOTP["User Enters<br/>OTP"]
+                    
+                    EnterOTP --> VerifyOTP["7.0 Verify OTP<br/>Query tbl_hire:<br/>WHERE sponsor_id = ?<br/>AND otp = ?"]
+                    
+                    VerifyOTP --> OTPValid{OTP Valid<br/>& In Time?}
+                    
+                    OTPValid -->|Expired| ExpireOTP["❌ OTP Expired<br/>Show error<br/>Prompt resend"]
+                    ExpireOTP --> ClearExpired["8.0 Clear Expired OTP<br/>UPDATE tbl_hire<br/>SET otp = NULL"]
+                    ClearExpired --> OTPForm
+                    
+                    OTPValid -->|Wrong| WrongOTP["❌ Invalid OTP<br/>Show error<br/>Allow retry"]
+                    WrongOTP --> OTPForm
+                    
+                    OTPValid -->|Yes| OTPSuccess["✅ OTP Verified"]
+                    
+                    OTPSuccess --> ClearOTP["9.0 Clear OTP from DB<br/>UPDATE tbl_hire<br/>SET otp = NULL,<br/>otp_created_at = NULL"]
+                    
+                    ClearOTP --> SetSession["10.0 Set Session:<br/>sponsor_id<br/>sponsor_name<br/>status<br/>role = superadmin"]
+                    
+                    SetSession --> RememberMe{Remember<br/>Me Checked?}
+                    
+                    RememberMe -->|Yes| SetCookie["11.0 Set Cookie<br/>30 days expiry<br/>sponsor_login data"]
+                    RememberMe -->|No| ClearCookie["Clear Cookie"]
+                    
+                    SetCookie --> Success["✅ Login Successful"]
+                    ClearCookie --> Success
+                    
+                    Success --> ShowSuccess["12.0 Show Success<br/>Redirect Page"]
+                    ShowSuccess --> Redirect["Refresh to:<br/>UI/superadmin/dashboard.php"]
+                    Redirect --> End3["End - Admin Dashboard"]
+            </div>
+            
+            <div class="page-break"></div>
+            
+            <h2 id="database-schema">Database Schema Overview</h2>
+            
+            <h3>Core Tables</h3>
+            
+            <h4>tbl_hire (Associates & Admin)</h4>
+            <pre><code>sponsor_id        VARCHAR(50) PRIMARY KEY
+sponsor_pass      VARCHAR(255)
+super_admin_pass  VARCHAR(255)
+s_name            VARCHAR(100)
+status            ENUM('active', 'inactive')
+otp               VARCHAR(6)
+otp_created_at    TIMESTAMP</code></pre>
+            
+            <h4>customer_details (Customers)</h4>
+            <pre><code>customer_id       VARCHAR(50) PRIMARY KEY
+password          VARCHAR(255)
+name              VARCHAR(100)
+email             VARCHAR(100)
+phone             VARCHAR(15)
+created_at        TIMESTAMP</code></pre>
+            
+            <h4>tbl_regist (Registration Data)</h4>
+            <pre><code>mem_sid           VARCHAR(50) PRIMARY KEY
+aadhar_number     VARCHAR(12)
+created_at        TIMESTAMP</code></pre>
+            
+            <h4>tbl_kyc (KYC Records)</h4>
+            <pre><code>kyc_id            INT PRIMARY KEY AUTO_INCREMENT
+sponsor_id        VARCHAR(50) FOREIGN KEY
+address_proof_file VARCHAR(500)  -- Comma-separated file paths
+submitted_at      TIMESTAMP
+verified_at       TIMESTAMP
+status            ENUM('pending', 'approved', 'rejected')</code></pre>
+            
+            <h4>bookings_request (Booking Inquiries)</h4>
+            <pre><code>booking_id        INT PRIMARY KEY AUTO_INCREMENT
+full_name         VARCHAR(100)
+mobile_no         VARCHAR(15)
+email             VARCHAR(100)
+address           VARCHAR(255)
+message           TEXT
+plot_id           INT (optional)
+created_at        TIMESTAMP
+status            ENUM('pending', 'contacted', 'closed')</code></pre>
+            
+            <div class="page-break"></div>
+            
+            <h2 id="security">Security & Authentication</h2>
+            
+            <h3>1. Password Management</h3>
+            <ul>
+                <li>⚠️ <strong>Current State:</strong> Plaintext storage (CRITICAL ISSUE)</li>
+                <li>✅ <strong>Recommended:</strong> Use <code>password_hash()</code> and <code>password_verify()</code></li>
+            </ul>
+            
+            <h3>2. Session Management</h3>
+            <pre><code>session_start();
+$_SESSION['sponsor_id'] = $row['sponsor_id'];
+$_SESSION['role'] = 'associate'; // or 'superadmin'</code></pre>
+            
+            <h3>3. OTP Security (Super Admin)</h3>
+            <ul>
+                <li>6-digit random OTP: <code>rand(100000, 999999)</code></li>
+                <li>Expiration: 5 minutes from generation</li>
+                <li>Email delivery via PHPMailer (SMTP)</li>
+                <li>Automatic clearance on timeout or use</li>
+            </ul>
+            
+            <h3>4. SQL Injection Prevention</h3>
+            <ul>
+                <li><strong>Prepared Statements Used:</strong> PDO parameterized queries</li>
+            </ul>
+            <pre><code>$stmt = $pdo->prepare("SELECT * FROM tbl_hire WHERE sponsor_id = ? AND sponsor_pass = ?");
+$stmt->execute([$sponsorid, $sponsorpass]);</code></pre>
+            
+            <h3>5. File Upload Security (KYC Module)</h3>
+            <ul>
+                <li>Allowed types: PDF, JPEG, PNG</li>
+                <li>File renaming: <code>time() . "_" . basename()</code></li>
+                <li>Server-side type validation</li>
+                <li>Upload directory: <code>UI/admin/member_document/</code></li>
+            </ul>
+            
+            <h3>6. Input Validation</h3>
+            <pre><code>// Email validation
+filter_var($email, FILTER_VALIDATE_EMAIL)
+
+// Phone validation
+preg_match('/^[0-9+\-\s()]{10,15}$/', $mobile_no)
+
+// Aadhaar validation (pattern)
+pattern="[0-9]{12}"</code></pre>
+            
+            <h3>Deployment & Configuration</h3>
+            
+            <h4>Required Environment</h4>
+            <ul>
+                <li><strong>PHP:</strong> 7.0+ (uses PDO, PHPMailer)</li>
+                <li><strong>MySQL/MariaDB:</strong> 5.7+</li>
+                <li><strong>Web Server:</strong> Apache (with .htaccess support)</li>
+                <li><strong>Extensions:</strong> PDO MySQL, SMTP support</li>
+            </ul>
+            
+            <h4>Configuration Files</h4>
+            <ul>
+                <li><code>connectdb.php</code>: Database credentials (DSN encoded)</li>
+                <li><code>superadminlogin.php</code>: Email credentials (PHPMailer)</li>
+            </ul>
+            
+            <h4>Directory Permissions</h4>
+            <pre><code>uploads/                 → 755 (read/write)
+UI/admin/member_document/ → 755 (for KYC files)</code></pre>
+            
+            <h3>Future Enhancements</h3>
+            <ol>
+                <li><strong>Password Security:</strong> Implement bcrypt hashing</li>
+                <li><strong>Two-Factor Authentication:</strong> SMS-based OTP for all users</li>
+                <li><strong>API Layer:</strong> RESTful API for mobile app integration</li>
+                <li><strong>Payment Gateway:</strong> Integrate Razorpay/PayPal for online transactions</li>
+                <li><strong>Advanced Reporting:</strong> Analytics dashboard for management</li>
+                <li><strong>CRM Integration:</strong> Sync with external CRM systems</li>
+                <li><strong>Document Management:</strong> Digital signature integration</li>
+                <li><strong>Notification System:</strong> WhatsApp/SMS notifications for bookings</li>
+            </ol>
+            
+            <hr style="margin: 40px 0; border: none; border-top: 3px solid #ff6600;">
+            
+            <p><strong>Last Updated:</strong> June 2026<br>
+            <strong>Developed By:</strong> Amitabh Builders & Developers<br>
+            <strong>Status:</strong> Production Ready (with security recommendations)</p>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.contentLoaded();
+        
+        function downloadPDF() {
+            const element = document.getElementById('content');
+            const opt = {
+                margin: 10,
+                filename: 'Amitabh_Builders_Project_Documentation.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
